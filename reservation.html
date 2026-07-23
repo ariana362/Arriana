@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delizia - Reservation</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;}
+  body{scroll-behavior:smooth;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{width:90%;max-width:1200px;margin:auto;}
+  
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;position:sticky;top:0;background:rgba(255,255,255,0.95);z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+  nav .logo{font-weight:700;font-size:1.5rem;color:#e63946;}
+  nav ul{display:flex;gap:1.5rem;list-style:none;}
+  nav ul li a{font-weight:500;}
+  .hamburger{display:none;cursor:pointer;flex-direction:column;gap:4px;}
+  .hamburger div{width:25px;height:3px;background:#e63946;}
+
+  .hero{display:flex;align-items:center;justify-content:center;padding:4rem 0;flex-wrap:wrap;text-align:center;}
+  .hero h1{font-size:2.5rem;color:#1d3557;margin-bottom:1rem;}
+  .hero p{font-size:1.1rem;}
+
+  section{padding:4rem 0;}
+  h2{font-size:2rem;color:#e63946;margin-bottom:2rem;text-align:center;}
+  .section-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+  .card{background:rgba(255,255,255,0.9);border-radius:15px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.1);padding:1rem;transition:transform 0.3s;}
+  .card:hover{transform:translateY(-10px);}
+
+  form{display:flex;flex-direction:column;gap:1rem;}
+  input, select, textarea{padding:0.7rem;border-radius:8px;border:1px solid #ccc;width:100%;}
+  button{padding:0.7rem 1rem;background:#e63946;color:#fff;border:none;border-radius:5px;cursor:pointer;transition:0.3s;}
+  button:hover{background:#d62828;}
+
+  footer{background:#1d3557;color:#fff;text-align:center;padding:2rem 0;}
+
+  @media(max-width:768px){
+    nav ul{display:none;flex-direction:column;gap:1rem;position:absolute;top:70px;right:20px;background:#fff;padding:1rem;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+    nav ul.active{display:flex;}
+    .hamburger{display:flex;}
+    .hero{flex-direction:column;gap:2rem;}
+  }
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Montserrat',sans-serif;}
+    body {scroll-behavior:smooth;}
+    a{text-decoration:none;color:inherit;}
+    img{max-width:100%;display:block;}
+    .container{width:90%;max-width:1200px;margin:auto;}
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.logo-img {
+  width: 40px;
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+}
+
+/* Hover effect */
+.nav a::after {
+  content: '';
+  width: 0%;
+  height: 2px;
+  background: gold;
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* HAMBURGER */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    background: rgba(0,0,0,0.95);
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+
+    /* hidden by default */
+    transform: translateY(-200%);
+    transition: 0.4s ease;
+  }
+
+  .nav.active {
+    transform: translateY(0);
+  }
+}
+/* HERO */
+    /* Responsive */
+    @media(max-width:768px){
+      nav ul {display:none;flex-direction:column;gap:1rem;position:absolute;top:70px;right:20px;background:#fff;padding:1rem;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+      nav ul.active {display:flex;}
+      .hamburger {display:flex;}
+    }
+/* RESPONSIVE */
+@media(max-width:900px){
+.container{grid-template-columns:1fr}
+.hero img{position:static;width:220px;margin-top:20px}
+.mini{display:none}
+}
+.hero{display:flex;align-items:center;justify-content:center;padding:4rem 0;flex-wrap:wrap;text-align:center;}
+  .hero h1{font-size:2.5rem;color:#1d3557;margin-bottom:1rem;}
+  .hero p{font-size:1.1rem;}
+  section{padding:4rem 0;}
+  h2{font-size:2rem;color:#e63946;margin-bottom:2rem;text-align:center;}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+  .card{overflow:hidden;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1);transition:transform 0.3s;}
+  .card img{width:100%;height:200px;object-fit:cover;}
+  .card:hover{transform:scale(1.05);}
+    /* Footer */
+    footer { background:#1d3557; color:#fff; padding:2rem 0; text-align:center; }
+    footer a { color:#fcbf49; }
+</style>
+</head>
+<body>
+
+
+<header class="header">
+    <div class="logo-container">
+      <img src="logo.png" class="logo-img">
+      <h2>Veloura Dining</h2>
+    </div>
+  
+    
+    <div class="menu-toggle" id="menu-toggle">
+      ☰
+    </div>
+  
+    <nav class="nav" id="nav">
+      <a href="indexs.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="reservation.html">Reservation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+
+<section class="hero" id="hero">
+  <div data-aos="fade-up">
+    <h1>Reserve Your Table at Delizia</h1>
+    <p>Enjoy a seamless reservation experience and secure your spot today!</p>
+  </div>
+</section>
+
+
+<section id="section1">
+  <h2>Book Your Table</h2>
+  <div class="section-content" data-aos="fade-up">
+    <div class="card">
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="date" required>
+        <input type="time" required>
+        <select>
+          <option value="">Number of Guests</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5+</option>
+        </select>
+        <textarea placeholder="Special Requests"></textarea>
+        <button type="submit">Reserve Now</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="section2">
+  <h2>Available Slots</h2>
+  <div class="section-content" data-aos="fade-up">
+    <div class="card"><p>Weekdays: 12 PM - 10 PM</p></div>
+    <div class="card"><p>Weekends: 11 AM - 11 PM</p></div>
+  </div>
+</section>
+
+<section id="section3">
+  <h2>Special Packages</h2>
+  <div class="section-content" data-aos="fade-up">
+    <div class="card"><p>Romantic Dinner for Two</p></div>
+    <div class="card"><p>Family Feast Package</p></div>
+  </div>
+</section>
+
+<section id="section4">
+  <h2>Events</h2>
+  <div class="section-content" data-aos="fade-up">
+    <div class="card"><p>Private parties and corporate events are welcome!</p></div>
+    <div class="card"><p>Birthday and Anniversary celebrations.</p></div>
+  </div>
+</section>
+
+<section id="section5">
+  <h2>VIP Reservations</h2>
+  <div class="section-content" data-aos="fade-up">
+    <div class="card"><p>Exclusive VIP tables with personalized service.</p></div>
+  </div>
+</section>
+
+<section id="section6">
+  <h2>Group Booking</h2>
+  <div class="section-content" data-aos="fade-up">
+    <div class="card"><p>Reserve for 10 or more guests with custom menus.</p></div>
+  </div>
+</section>
+
+<section id="section7">
+  <h2>Testimonials</h2>
+  <div class="section-content" data-aos="fade-up">
+    <div class="card"><p>"Quick booking and amazing experience! - Sarah"</p></div>
+    <div class="card"><p>"Professional and smooth reservation process. - John"</p></div>
+  </div>
+</section>
+
+<section id="section8">
+  <h2>Gallery Preview</h2>
+  <div class="section-content" data-aos="fade-up">
+    <div class="card"><img src="IMG/668784613459134508.jpg" alt="Dish"></div>
+    <div class="card"><img src="IMG/4362930884762050.jpg" alt="Dish"></div>
+  </div>
+</section>
+
+<section id="section9">
+  <h2>Location</h2>
+  <div class="section-content" data-aos="fade-up">
+    <div class="card">
+      <iframe src="https://maps.google.com/maps?q=restaurant&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="250" style="border:0;"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="section10">
+  <h2>Contact & Support</h2>
+  <div class="section-content" data-aos="fade-up">
+    <div class="card"><p>📞 +123 456 7890</p></div>
+    <div class="card"><p>✉️ contact@delizia.com</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Delizia Restaurant. All rights reserved.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init();
+  const hamburger = document.querySelector('.hamburger');
+  const navMenu = document.querySelector('nav ul');
+  hamburger.addEventListener('click', () => { navMenu.classList.toggle('active'); });
+</script>
+</body>
+</html> 
+

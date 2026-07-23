@@ -1,0 +1,622 @@
+<!-- ================== ULTRA PIXEL PERFECT RESTAURANT UI ================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodDB Elite</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{background:#eef1f3}
+
+.container{display:grid;grid-template-columns:2fr 1fr;gap:20px;padding:20px}
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.logo-img {
+  width: 40px;
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+}
+
+/* Hover effect */
+.nav a::after {
+  content: '';
+  width: 0%;
+  height: 2px;
+  background: gold;
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* HAMBURGER */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    background: rgba(0,0,0,0.95);
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+
+    /* hidden by default */
+    transform: translateY(-200%);
+    transition: 0.4s ease;
+  }
+
+  .nav.active {
+    transform: translateY(0);
+  }
+}
+/* HERO */
+.hero{
+background:#1e3d3b;
+border-radius:30px;
+padding:50px;
+color:#fff;
+position:relative;
+overflow:hidden;
+}
+
+.hero h1{font-size:2.7rem;line-height:1.3}
+.hero p{margin:10px 0;opacity:.8}
+
+.hero-buttons button{
+padding:12px 25px;border:none;border-radius:30px;margin-right:10px;cursor:pointer;font-weight:600
+}
+
+.primary{background:#ff7b00;color:#fff}
+.secondary{background:#fff;color:#333}
+
+.hero img{
+position:absolute;
+right:50px;
+top:60px;
+width:320px;
+border-radius:50%;
+animation:float 5s infinite ease-in-out;
+box-shadow:0 20px 60px rgba(0,0,0,0.4)
+} 
+
+/* FLOAT MINI FOOD */
+.mini{
+position:absolute;
+width:60px;
+border-radius:50%;
+}
+.m1{top:30px;right:250px}
+.m2{top:200px;right:10px}
+.m3{bottom:40px;right:220px}
+
+@keyframes float{50%{transform:translateY(-25px)}}
+
+/* DASH DOT BACKGROUND */
+.hero::after{
+content:"";
+position:absolute;
+width:500px;height:500px;
+border:2px dashed rgba(255,255,255,0.2);
+border-radius:50%;
+top:-100px;right:-100px;
+}
+
+/* MENU SIDE */
+.menu{
+background:#fff;
+border-radius:30px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1)
+}
+
+.category{
+display:flex;gap:10px;margin-bottom:15px;overflow:auto
+}
+.category button{
+padding:8px 15px;border:none;border-radius:20px;background:#eee;cursor:pointer
+}
+.category button.active{background:#1e3d3b;color:#fff}
+
+.menu-grid{
+display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+
+.food-card{
+background:#f8f9fa;
+padding:12px;border-radius:20px;text-align:center;transition:.3s;position:relative
+}
+.food-card:hover{transform:translateY(-5px)}
+
+.food-card img{width:90px;border-radius:50%;margin-bottom:5px}
+
+.rating{color:gold;font-size:12px}
+.price{color:#ff7b00;font-weight:bold}
+
+.cart-icon{
+position:absolute;bottom:10px;right:10px;background:#1e3d3b;color:#fff;border-radius:50%;padding:8px;cursor:pointer
+}
+
+/* TRENDING */
+.trending{margin-top:20px}
+.trend-list{display:flex;gap:10px;overflow:auto}
+.trend-list img{width:140px;border-radius:15px}
+
+/* TESTIMONIAL */
+.testimonial{
+margin-top:20px;background:#fff;padding:20px;border-radius:25px;display:flex;align-items:center;gap:15px
+}
+
+.testimonial img{width:120px;border-radius:20px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.container{grid-template-columns:1fr}
+.hero img{position:static;width:220px;margin-top:20px}
+.mini{display:none}
+}
+.about { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: center; }
+    .about img { border-radius: 15px; max-width: 400px; }
+    .about-text { max-width: 600px; }
+
+    /* Popular Dishes */
+    .menu-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 2rem; }
+    .menu-cards { background: rgba(255,255,255,0.9); border-radius: 15px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+    .menu-cards:hover { transform: translateY(-10px); }
+    .menu-cards img { width: 100%; height: 200px; object-fit: cover; }
+    .menu-cards-content { padding: 1rem; }
+    .menu-cards-content h3 { margin-bottom: 0.5rem; color: #1d3557; }
+    .menu-cards-content p { margin-bottom: 0.5rem; color: #457b9d; }
+    .menu-cards-content .price { font-weight: 700; color: #e63946; }
+    .menu-cards-content button { background: #e63946; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+    .menu-cards-content button:hover { background: #d62828; }
+
+    .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 2rem; }
+    .offer-card { padding:2rem; border-radius:15px; background: linear-gradient(135deg, #f77f00, #fcbf49); color:#fff; text-align:center; transition: transform 0.3s ease; }
+    .offer-card:hover { transform: scale(1.05); }
+
+
+    
+    /* Reservation */
+    .reservation { display:flex; justify-content:center; }
+    .reservation form { display:flex; flex-direction:column; gap:1rem; max-width:400px; width:100%; background: rgba(255,255,255,0.9); padding:2rem; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    .reservation input, .reservation select, .reservation button { padding:0.75rem; border-radius:5px; border:1px solid #ccc; }
+    .reservation button { background:#e63946; color:#fff; border:none; cursor:pointer; transition:0.3s; }
+    .reservation button:hover { background:#d62828; }
+
+    /* Testimonials */
+    .testimonials { display:flex; overflow-x:auto; gap:1rem; scroll-behavior: smooth; padding-bottom:1rem; }
+    .testimonial-card { min-width:300px; background:#f1faee; padding:1.5rem; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    .testimonial-card p { margin-bottom:1rem; }
+    .testimonial-card h4 { font-weight:700; }
+  /* Gallery */
+  .gallery { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:1rem; }
+    .gallery img { border-radius:15px; transition: transform 0.3s ease; }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* Gallery */
+    .gallery { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:1rem; }
+    .gallery img { border-radius:15px; transition: transform 0.3s ease; }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* Chef / Team */
+    .team-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:2rem; }
+    .team-card { text-align:center; }
+    .team-card img { border-radius:50%; width:150px; margin-bottom:1rem; }
+
+    /* Blog */
+    .blog-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:2rem; }
+    .blog-card { background:#fff; border-radius:15px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    .blog-card img { height:200px; object-fit:cover; }
+    .blog-card-content { padding:1rem; }
+
+    /* Footer */
+    footer { background:#1d3557; color:#fff; padding:2rem 0; text-align:center; }
+    footer a { color:#fcbf49; }
+
+</style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo-container">
+      <img src="logo.png" class="logo-img">
+      <h2>Veloura Dining</h2>
+    </div>
+  
+    
+    <div class="menu-toggle" id="menu-toggle">
+      ☰
+    </div>
+  
+    <nav class="nav" id="nav">
+      <a href="indexs.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="reservation.html">Reservation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+<div class="container">
+ 
+<div class="hero">
+<h1>The Perfect Space to Enjoy best Food</h1>
+<p>Experience luxury dining</p>
+<div class="hero-buttons">
+<button class="primary">Book a Table</button>
+<button class="secondary">View Menu</button>
+</div>
+
+<img src="">
+
+<img src="IMG/4362930884762050.jpg" class="mini m3">
+
+</div> 
+
+<!-- RIGHT SIDE -->
+ <div>
+
+<div class="menu">
+
+<div class="category">
+<button class="active">All</button>
+<button>Pizza</button>
+<button>Asian</button>
+<button>Burger</button>
+</div>
+
+<div class="menu-grid">
+
+<div class="food-card">
+<img src="IMG/52072939437723560.jpg">
+<h4>Pizza</h4>
+<div class="rating">★★★★★</div>
+<p class="price">$25</p>
+<div class="cart-icon">+</div>
+</div>
+
+<div class="food-card">
+<img src="IMG/Burger.jpg">
+<h4>Burger</h4>
+<div class="rating">★★★★☆</div>
+<p class="price">$15</p>
+<div class="cart-icon">+</div>
+</div>
+
+<div class="food-card">
+<img src="IMG/Easy 15-Minute Thai Drunken Noodles (Pad Kee Mao) _ Spicy Street Food.jpg">
+<h4>Noodles</h4>
+<div class="rating">★★★★★</div>
+<p class="price">$18</p>
+<div class="cart-icon">+</div>
+</div>
+
+<div class="food-card">
+<img src="IMG/668784613459134508.jpg">
+<h4>Fries</h4>
+<div class="rating">★★★★☆</div>
+<p class="price">$10</p>
+<div class="cart-icon">+</div>
+</div>
+
+</div>
+</div>
+
+<div class="trending">
+<h3>Trending Recipes</h3>
+<div class="trend-list">
+<img src="IMG/Recette de Pâtes Carbonara Truffe pour Un Repas Gourmand.jpg">
+<img src="IMG/Eba x egusi soup by @aras_place.jpg">
+<img src="IMG/Flavorful Roast Chicken Jollof Rice - A Taste of Africa.jpg">
+</div>
+</div>
+
+<div class="testimonial">
+<img src="IMG/Generated Image.jpg">
+<div>
+<h4>Customer Says</h4>
+<p>"This is absolutely fantastic food experience!"</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ================== ADVANCED CART SYSTEM ================== -->
+<div id="cartSidebar" style="position:fixed;right:-400px;top:0;width:350px;height:100%;background:#111;color:#fff;padding:20px;transition:.4s;overflow:auto;z-index:999">
+<h2>🛒 Your Cart</h2>
+<div id="cartItems"></div>
+<h3 id="total">Total: $0</h3>
+<button onclick="checkout()" style="padding:10px 20px;border:none;background:#ff7b00;color:#fff;border-radius:20px;cursor:pointer">Checkout</button>
+</div>
+
+<div onclick="toggleCart()" style="position:fixed;right:20px;bottom:20px;background:#ff7b00;color:#fff;padding:15px;border-radius:50%;cursor:pointer;z-index:1000">🛒</div>
+
+<script>
+let cart = [];
+
+function toggleCart(){
+ let cartBox = document.getElementById('cartSidebar');
+ cartBox.style.right = cartBox.style.right === '0px' ? '-400px' : '0px';
+}
+
+function addToCart(name, price){
+ cart.push({name, price});
+ updateCart();
+}
+
+function updateCart(){
+ let cartHTML = '';
+ let total = 0;
+ cart.forEach((item, index)=>{
+   total += item.price;
+   cartHTML += `
+   <div style="display:flex;justify-content:space-between;margin:10px 0">
+     <span>${item.name}</span>
+     <span>$${item.price}</span>
+   </div>`;
+ });
+ document.getElementById('cartItems').innerHTML = cartHTML;
+ document.getElementById('total').innerText = 'Total: $' + total;
+}
+
+function checkout(){
+ if(cart.length === 0){alert('Cart is empty'); return;}
+ alert('Order placed successfully!');
+ cart = [];
+ updateCart();
+ toggleCart();
+} 
+
+/* UPDATE BUTTONS TO USE CART */
+document.querySelectorAll('.cart-icon').forEach((btn)=>{
+ btn.addEventListener('click', (e)=>{
+   let card = e.target.closest('.food-card');
+   let name = card.querySelector('h4').innerText;
+   let price = parseInt(card.querySelector('.price').innerText.replace('$',''));
+   addToCart(name, price);
+ });
+});
+</script>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("nav");
+  
+  toggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+  });
+  </script>
+
+
+
+
+
+<BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+  <!-- About & Mission -->
+  <section id="about">
+    <h2>About & Mission</h2>
+    <div class="about">
+      <div class="about-text" data-aos="fade-up">
+        <p>Delizia is a family-owned restaurant serving authentic dishes made from the freshest ingredients. Our mission is to bring people together through extraordinary food and unforgettable dining experiences.</p>
+        <p>Our vision is to become the city's go-to destination for culinary excellence and warm hospitality.</p>
+      </div>
+      <img src="IMG/Pink Mama, France.jpg" alt="Chef" data-aos="fade-up">
+    </div>
+  </section>
+
+
+  
+<BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+  <!-- Popular Dishes -->
+  <section id="menus">
+    <h2>Popular Dishes</h2>
+    <div class="menu-grids">
+      <div class="menu-cards" data-aos="zoom-in">
+        <img src="IMG/Spicy Chicken Noodles 🍜🔥 (Quick & Easy Recipe).jpg" alt="Dish 1">
+        <div class="menu-cards-content">
+          <h3>Grilled Salmon</h3>
+          <p>⭐⭐⭐⭐⭐</p>
+          <p class="price">$25</p>
+          <button>Add to Cart</button>
+        </div>
+      </div>
+      <div class="menu-cards" data-aos="zoom-in" data-aos-delay="100">
+        <img src="IMG/Taco Spaghetti Recipe_ Cheesy 1-Pot Taco Pasta Dinner for Families.jpg" alt="Dish 2">
+        <div class="menu-cards-content">
+          <h3>Beef Steak</h3>
+          <p>⭐⭐⭐⭐⭐</p>
+          <p class="price">$30</p>
+          <button>Add to Cart</button>
+        </div>
+      </div>
+      <div class="menu-cards" data-aos="zoom-in" data-aos-delay="200">
+        <img src="IMG/» Spicy Chili Garlic Oil Noodles.jpg" alt="Dish 3">
+        <div class="menu-cards-content">
+          <h3>Pasta Carbonara</h3>
+          <p>⭐⭐⭐⭐</p>
+          <p class="price">$20</p>
+          <button>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+
+  <!-- Special Offers -->
+  <section id="offers">
+    <h2>Special Offers</h2>
+    <div class="offers-grid">
+      <div class="offer-card" data-aos="flip-left">
+        <h3>Happy Hour</h3>
+        <p>50% off on cocktails every Friday!</p>
+      </div>
+      <div class="offer-card" data-aos="flip-left" data-aos-delay="100">
+        <h3>Seasonal Dish</h3>
+        <p>Try our Pumpkin Soup this Autumn!</p>
+      </div>
+      <div class="offer-card" data-aos="flip-left" data-aos-delay="200">
+        <h3>Weekend Special</h3>
+        <p>Family meals with complimentary dessert!</p>
+      </div>
+    </div>
+  </section>
+  <BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+  <!-- Reservation -->
+  <section id="reservation">
+    <h2>Book a Table</h2>
+    <div class="reservation" data-aos="fade-up">
+      <form>
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="date" required>
+        <input type="time" required>
+        <input type="number" placeholder="Guests" min="1" required>
+        <button type="submit">Book Now</button>
+      </form>
+    </div>
+  </section>
+  <BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonials">
+      <div class="testimonial-card" data-aos="fade-right">
+        <p>"Amazing food and excellent service! Highly recommend Delizia."</p>
+        <h4>Jane D.</h4>
+      </div>
+      <div class="testimonial-card" data-aos="fade-right" data-aos-delay="100">
+        <p>"The ambiance is perfect, and the dishes are mouth-watering!"</p>
+        <h4>Mark T.</h4>
+      </div>
+      <div class="testimonial-card" data-aos="fade-right" data-aos-delay="200">
+        <p>"Best dining experience I've had in years. Five stars!"</p>
+        <h4>Lisa K.</h4>
+      </div>
+    </div>
+  </section>
+  <BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery" data-aos="fade-up">
+      <img src="IMG/4362930884762050.jpg" alt="Food 1">
+      <img src="IMG/668784613459134508.jpg" alt="Food 2">
+      <img src="IMG/Easy 15-Minute Thai Drunken Noodles (Pad Kee Mao) _ Spicy Street Food.jpg" alt="Interior">
+      <img src="IMG/Taco Spaghetti Recipe_ Cheesy 1-Pot Taco Pasta Dinner for Families.jpg" alt="Food 4">
+    </div>
+  </section>
+  <BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+  <!-- Team / Chefs -->
+  <section id="team">
+    <h2>Our Chefs</h2>
+    <div class="team-grid" data-aos="fade-up">
+      <div class="team-card">
+        <img src="IMG/168110998587327171.jpg" alt="Chef 1">
+        <h4>Chef Marco</h4>
+        <p>Head Chef - Italian Cuisine</p>
+      </div>
+      <div class="team-card">
+        <img src="IMG/Generated Image.jpg" alt="Chef 2">
+        <h4>Chef Sofia</h4>
+        <p>Pastry Chef</p>
+      </div>
+    </div>
+  </section>
+  <BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+  <!-- Blog -->
+  <section id="blog">
+    <h2>Latest Recipes & News</h2>
+    <div class="blog-grid" data-aos="fade-up">
+      <div class="blog-card">
+        <img src="IMG/Flavorful Roast Chicken Jollof Rice - A Taste of Africa.jpg" alt="Blog 1">
+        <div class="blog-card-content">
+          <h4>Autumn Special Recipes</h4>
+          <p>Discover new seasonal flavors to enjoy this fall.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="IMG/Eba x egusi soup by @aras_place.jpg" alt="Blog 2">
+        <div class="blog-card-content">
+          <h4>Chef Tips: Perfect Pasta</h4>
+          <p>Learn how to make restaurant-quality pasta at home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+  <!-- Contact / Footer -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="container" data-aos="fade-up">
+      <p>📍 123 Food Street, Flavor Town</p>
+      <p>✉️ contact@delizia.com | 📞 +123 456 7890</p>
+      <div>
+        <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a>
+      </div>
+      <form style="margin-top:1rem;">
+        <input type="email" placeholder="Subscribe to Newsletter" style="padding:0.5rem;border-radius:5px;border:none;">
+        <button style="padding:0.5rem 1rem;border-radius:5px;border:none;background:#e63946;color:#fff;">Subscribe</button>
+      </form>
+    </div>
+  </section>
+  <BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+  <footer>
+    <p>&copy; 2026 Delizia Restaurant. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  
+</html>

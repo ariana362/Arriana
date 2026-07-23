@@ -1,0 +1,277 @@
+<!-- ================== ULTRA PIXEL PERFECT RESTAURANT UI ================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodDB Elite</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Montserrat',sans-serif;}
+    body {scroll-behavior:smooth;}
+    a{text-decoration:none;color:inherit;}
+    img{max-width:100%;display:block;}
+    .container{width:90%;max-width:1200px;margin:auto;}
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.logo-img {
+  width: 40px;
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+}
+
+/* Hover effect */
+.nav a::after {
+  content: '';
+  width: 0%;
+  height: 2px;
+  background: gold;
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* HAMBURGER */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    background: rgba(0,0,0,0.95);
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+
+    /* hidden by default */
+    transform: translateY(-200%);
+    transition: 0.4s ease;
+  }
+
+  .nav.active {
+    transform: translateY(0);
+  }
+}
+/* HERO */
+
+.hero {display:flex;align-items:center;justify-content:space-between;padding:4rem 0;flex-wrap:wrap;}
+    .hero-text h1{font-size:2.5rem;color:#1d3557;margin-bottom:1rem;}
+    .hero-text p{font-size:1.1rem;margin-bottom:1.5rem;}
+    .hero img{border-radius:15px;max-width:500px;}
+    section{padding:4rem 0;}
+    h2{font-size:2rem;color:#e63946;margin-bottom:2rem;text-align:center;}
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+    .menu-card{background:rgba(255,255,255,0.9);border-radius:15px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.1);transition:transform 0.3s ease;}
+    .menu-card:hover{transform:translateY(-10px);}
+    .menu-card img{width:100%;height:200px;object-fit:cover;}
+    .menu-card-content{padding:1rem;}
+    .menu-card-content h3{margin-bottom:0.5rem;color:#1d3557;}
+    .menu-card-content p{margin-bottom:0.5rem;color:#457b9d;}
+    .menu-card-content .price{font-weight:700;color:#e63946;}
+    .menu-card-content button{background:#e63946;color:#fff;border:none;padding:0.5rem 1rem;border-radius:5px;cursor:pointer;transition:0.3s;}
+    .menu-card-content button:hover{background:#d62828;}
+
+    /* Responsive */
+    @media(max-width:768px){
+      nav ul {display:none;flex-direction:column;gap:1rem;position:absolute;top:70px;right:20px;background:#fff;padding:1rem;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+      nav ul.active {display:flex;}
+      .hamburger {display:flex;}
+    }
+/* TESTIMONIAL */
+.testimonial{
+margin-top:20px;background:#fff;padding:20px;border-radius:25px;display:flex;align-items:center;gap:15px
+}
+
+.testimonial img{width:120px;border-radius:20px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.container{grid-template-columns:1fr}
+.hero img{position:static;width:220px;margin-top:20px}
+.mini{display:none}
+}
+.about { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: center; }
+    .about img { border-radius: 15px; max-width: 400px; }
+    .about-text { max-width: 600px; }
+
+    section{padding:4rem 0;}
+  h2{font-size:2rem;color:#e63946;margin-bottom:2rem;text-align:center;}
+  .section-content {display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+  .card {background:rgba(255,255,255,0.9);border-radius:15px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.1);padding:1rem;transition:transform 0.3s;}
+  .card:hover {transform:translateY(-10px);}
+    /* Footer */
+    footer { background:#1d3557; color:#fff; padding:2rem 0; text-align:center; }
+    footer a { color:#fcbf49; }
+
+</style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo-container">
+      <img src="logo.png" class="logo-img">
+      <h2>Veloura Dining</h2>
+    </div>
+  
+    
+    <div class="menu-toggle" id="menu-toggle">
+      ☰
+    </div>
+  
+    <nav class="nav" id="nav">
+      <a href="indexs.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="reservation.html">Reservation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-text" data-aos="fade-right">
+      <h1>Veloura Dining</h1>
+      <p>Discover the story behind our passion for culinary excellence and exceptional dining experiences.</p>
+    </div>
+    <img src="IMG/Flavorful Roast Chicken Jollof Rice - A Taste of Africa.jpg" alt="Menu Hero" data-aos="fade-left">
+  </section>
+  <!-- 10 Sections -->
+  <section id="about1">
+      <h2>Our Story</h2>
+      <div class="section-content" data-aos="fade-up">
+        <div class="card"><p>Delizia began as a family dream to bring authentic flavors to every guest.</p></div>
+      </div>
+    </section>
+    
+  <section id="about2">
+      <h2>Mission & Vision</h2>
+      <div class="section-content" data-aos="fade-up">
+        <div class="card"><p>Mission: Serve food with love. Vision: Become the city's favorite dining spot.</p></div>
+      </div>
+    </section>
+    
+    <section id="about3">
+      <h2>Chef</h2>
+      <div class="section-content" data-aos="fade-up">
+        <div class="card"><p>Meet our head chef, Marco, master of Italian cuisine and fine dining.</p></div>
+      </div>
+    </section>
+    
+    <section id="about4">
+      <h2>Team</h2>
+      <div class="section-content" data-aos="fade-up">
+        <div class="card"><p>Our friendly team ensures every guest feels welcomed and valued.</p></div>
+      </div>
+    </section>
+    
+    <section id="about5">
+      <h2>Philosophy</h2>
+      <div class="section-content" data-aos="fade-up">
+        <div class="card"><p>Fresh ingredients, bold flavors, and attention to detail define our philosophy.</p></div>
+      </div>
+    </section>
+    
+    <section id="about6">
+      <h2>Awards</h2>
+      <div class="section-content" data-aos="fade-up">
+        <div class="card"><p>Recognized by multiple culinary magazines for our exceptional dining experience.</p></div>
+      </div>
+    </section>
+    
+    <section id="about7">
+      <h2>Gallery</h2>
+      <div class="section-content" data-aos="fade-up">
+        <div class="card"><img src="IMG/21673641953365696.jpg" alt="Gallery Image"></div>
+        <div class="card"><img src="IMG/54395107994961021.jpg" alt="Gallery Image"></div>
+      </div>
+    </section>
+    
+    <section id="about8">
+      <h2>Testimonials</h2>
+      <div class="section-content" data-aos="fade-up">
+        <div class="card"><p>"Amazing food! - Jane D."</p></div>
+        <div class="card"><p>"Best dining experience! - Mark T."</p></div>
+      </div>
+    </section>
+    
+    <section id="about9">
+      <h2>Sustainability</h2>
+      <div class="section-content" data-aos="fade-up">
+        <div class="card"><p>We source ingredients locally and prioritize eco-friendly practices.</p></div>
+      </div>
+    </section>
+    
+    <section id="about10">
+      <h2>Events</h2>
+      <div class="section-content" data-aos="fade-up">
+        <div class="card"><p>Hosting private dinners, cooking classes, and seasonal events to delight our guests.</p></div>
+      </div>
+    </section>
+    
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init();
+
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('nav ul');
+    hamburger.addEventListener('click', () => { navMenu.classList.toggle('active'); });
+  </script>
+  <BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+  <footer>
+    <p>&copy; 2026 Delizia Restaurant. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  
+</html>
+
